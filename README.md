@@ -69,6 +69,10 @@ Browse concise stage references at `/cheatsheets`; each stage sheet links to the
 
 Personal progress must not be uploaded or committed by default.
 
+## Linux CI validation
+
+GitHub Actions runs the playground lifecycle, fixture/data checks, content validator, all stage example runners, and web test/lint/typecheck/build on `ubuntu-latest`. See [Linux validation](docs/LINUX_VALIDATION.md) for the workflow, equivalent local Linux commands, failure guidance, and the separate interactive pager checklist. CI does not verify interactive pager keys and does not publish or deploy the application.
+
 ## Development status
 
 Milestones 0–6 establish the content schema, safe playground, and all five command stages. Milestone 7 delivers the web portal and browser-local personal workspace. Milestone 8 adds the final assessment and release checklist. The V1 cheat sheets are implemented; Linux QA, clean-install/dependency audit, assessment end-to-end and accessibility review, licensing, repository URL, hosting, and publish/deploy decisions remain open.

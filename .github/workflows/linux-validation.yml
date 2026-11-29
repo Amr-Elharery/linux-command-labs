@@ -1,0 +1,88 @@
+name: Linux validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Ubuntu Linux and web regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Linux environment
+        run: bash setup/verify-environment.sh
+
+      - name: Initialize playground
+        run: bash setup/setup.sh
+
+      - name: Capture first fixture hash set
+        run: find playground -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/playground-first.sha256"
+
+      - name: Run setup again and verify deterministic fixtures
+        run: |
+          bash setup/setup.sh
+          find playground -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/playground-second.sha256"
+          diff -u "$RUNNER_TEMP/playground-first.sha256" "$RUNNER_TEMP/playground-second.sha256"
+
+      - name: Test playground lifecycle and safety
+        run: bash scripts/test_playground.sh
+
+      - name: Test playground data quality
+        run: python3 scripts/test_playground_data.py
+
+      - name: Validate learning content
+        run: python3 scripts/validate_content.py
+
+      - name: Run Stage 01 examples
+        run: python3 scripts/test_stage01_examples.py
+
+      - name: Run Stage 02 examples
+        run: python3 scripts/test_stage02_examples.py
+
+      - name: Run Stage 03 examples
+        run: python3 scripts/test_stage03_examples.py
+
+      - name: Run Stage 04 examples
+        run: python3 scripts/test_stage05_examples.py
+
+      - name: Run Stage 05 examples
+        run: python3 scripts/test_stage06_examples.py
+
+      - name: Install web dependencies from lockfile
+        working-directory: apps/web
+        run: npm ci
+
+      - name: Run web tests
+        working-directory: apps/web
+        run: npm test
+
+      - name: Lint web application
+        working-directory: apps/web
+        run: npm run lint
+
+      - name: Typecheck web application
+        working-directory: apps/web
+        run: npm run typecheck
+
+      - name: Build web application
+        working-directory: apps/web
+        run: npm run build

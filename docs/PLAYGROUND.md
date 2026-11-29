@@ -52,6 +52,8 @@ The interactive form defaults to cancel. `--yes` is the explicit confirmation fo
 
 ## Validation
 
+The reproducible Ubuntu GitHub Actions job and its equivalent local Linux commands are documented in [Linux validation](LINUX_VALIDATION.md). The workflow runs the environment verifier, setup twice with a fixture hash comparison, lifecycle/data/content checks, all five stage runners, and the web test/lint/typecheck/build steps. The interactive `more`/`less` key checklist remains a manual Linux terminal check.
+
 Run the content metadata checker with Python 3:
 
 ```bash
