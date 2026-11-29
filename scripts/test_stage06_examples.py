@@ -112,7 +112,7 @@ def main() -> int:
         )
         if timed.returncode or not re.search(r"real=[0-9.]+ user=[0-9.]+ sys=[0-9.]+", timed.stderr):
             raise RuntimeError(f"Bash time format check failed: {timed.stdout!r} {timed.stderr!r}")
-        if timed.stdout.strip() != "6 playground/data/transactions.csv":
+        if timed.stdout.strip() != "121 playground/data/transactions.csv":
             raise RuntimeError(f"timed deterministic wc output changed: {timed.stdout!r}")
     finally:
         temp.cleanup()
