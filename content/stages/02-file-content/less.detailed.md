@@ -40,7 +40,7 @@ Common keys: Space or `f` moves forward; `b` moves backward; `/text` searches fo
 
 ## Examples
 
-Open the app log with line numbers; `-F -X` keeps this short fixture non-interactive in the automated check:
+Open the long app log with line numbers. Interactive `less` stays open for navigation; `-F -X` is used by the automated non-terminal example:
 
 ```bash
 less -N -F -X playground/logs/app.log
@@ -56,14 +56,14 @@ Search is interactive: open the file, type `/Failed password`, press Enter, then
 
 ## Practical scenario
 
-When investigating a real-sized synthetic log, use `less` to search for `ERROR`, examine nearby lines, and move backward for context. For the five-line fixture, use `head` and `tail` when you need only one end.
+When investigating the synthetic log, use `less` to search for `ERROR`, examine nearby lines, and move backward for context. Use `head` and `tail` when you need only one end.
 
 ## Common mistakes
 
 - A pager takes over the terminal until you press `q`.
 - `less` is not a text editor; viewing a file does not save changes.
 - Search patterns are literal/regular-expression searches depending on mode; quote shell arguments only when invoking `less` with a pattern option.
-- `-F` exits immediately for a short file, so it can look as though the pager did not open. Remove `-F` for normal interactive viewing.
+- `-F` exits immediately when the entire file fits on one screen, so it can look as though the pager did not open. Remove `-F` for normal interactive viewing.
 - `-S` hides the right side of long lines until you scroll horizontally; it does not delete content.
 
 ## Safety notes

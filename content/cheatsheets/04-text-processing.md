@@ -77,7 +77,7 @@ find playground/projects/organization-lab -type f -print0 | xargs -0 -r ls -ld -
 awk -F, 'NR > 1 && $6 == "complete" { total += $5 } END { printf "completed total: %.2f\n", total }' playground/data/transactions.csv
 ```
 
-The join example uses Bash process substitution. The transaction example reports the fixture's completed total as `54.75`.
+The join example uses Bash process substitution. The transaction example reports the fixture's completed total as `4908.21` across 60 complete rows.
 
 ## Useful combinations
 

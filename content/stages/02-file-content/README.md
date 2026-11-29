@@ -15,15 +15,15 @@ Learn to inspect synthetic text and log files with `cat`, `more`, `less`, `head`
 
 ## Practice files
 
-- `playground/logs/app.log`: five deterministic service events.
-- `playground/logs/auth.log`: four synthetic authentication/local-command events, with no passwords or real user data.
+- `playground/logs/app.log`: 300 deterministic application events across three dates, four levels, and five services.
+- `playground/logs/auth.log`: 180 synthetic authentication and local-command events across three dates, including repeated successes, 36 failed-password records, and three documentation-range source IPs.
 - `playground/projects/atlas/config/app.conf`: a harmless configuration-like text fixture for read-only inspection.
 
-Use `cat` for short files and `less` for longer files that need navigation or search. `head` and `tail` select an end; `nl` adds display-only line numbers. None of these examples modify source fixtures. Avoid reading real host authentication logs or configuration files.
+Use `cat` for short files and `less` for the 300- and 180-line logs that need navigation or search. `head` and `tail` select an end; `nl` adds display-only line numbers. None of these examples modify source fixtures. Avoid reading real host authentication logs or configuration files.
 
 ## Pager and follow-mode testing
 
-`more -f` and `less -F -X` allow the short fixture examples to run when stdout is captured without waiting for key presses. In an interactive pager, press `q` to quit. Use plain `tail -f` or `tail -F` in a terminal and stop with Ctrl+C. Automated follow examples use `timeout` so static fixtures cannot leave a process running indefinitely.
+The logs are long enough to require several screens in a normal terminal, so `more` and `less` provide useful navigation. In an interactive pager, press `q` to quit. Use plain `tail -f` or `tail -F` in a terminal and stop with Ctrl+C. Automated follow examples use `timeout` so static fixtures cannot leave a process running indefinitely.
 
 The cumulative exercise is [Log Inspection](../../challenges/log-inspection.md). The examples test can be run with:
 

@@ -14,7 +14,7 @@ starting_files: [playground/logs/app.log]
 
 ## Scenario
 
-A teammate asks for a quick summary of notable events in a small synthetic service log. Work from the repository root and leave the fixture unchanged.
+A teammate asks for a quick summary of notable events in a synthetic service log. Work from the repository root and leave the fixture unchanged.
 
 ## Task requirements
 
@@ -43,7 +43,7 @@ Use extended patterns to match either of two severity labels.
 
 ## Expected result
 
-The fixture contains two `WARN` lines and one `ERROR` line. The warning/error command should therefore show three records, and the error count should be `1`.
+The 300-line fixture contains 60 `WARN` lines and 30 `ERROR` lines. `grep -En 'WARN|ERROR'` returns 90 records; `grep -c 'ERROR'` returns `30`.
 
 ## Solution
 

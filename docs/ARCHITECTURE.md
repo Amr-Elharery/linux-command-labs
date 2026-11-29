@@ -125,7 +125,7 @@ The final assessment definition is canonical structured JSON in `content/assessm
 
 ## 6. Playground architecture
 
-- `setup/setup.sh`: create only the known playground structure and deterministic sample files; preserve the existing `playground/logs/app.log` fixture.
+- `setup/setup.sh`: validate and create only the known playground structure, then invoke `setup/generate_fixtures.py` for deterministic synthetic sample files; preserve the existing `playground/logs/app.log` fixture.
 - `setup/reset-lab.sh`: require an interactive yes/no confirmation or explicit `--yes`, remove only enumerated generated files plus the single marker-validated `playground/projects/organization-lab/` disposable tree, and preserve `app.log` and unknown files elsewhere.
 - `setup/verify-environment.sh`: detect distribution/kernel, check required tools, and report selected versions without installing anything.
 - `scripts/test_playground.sh`: exercise setup/reset in a temporary disposable repository copy, including symlink and out-of-root safety cases.

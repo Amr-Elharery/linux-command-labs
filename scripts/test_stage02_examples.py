@@ -75,6 +75,8 @@ def verify_fixture_output() -> None:
         sandbox = Path(tmp.name)
         app = (sandbox / LOGS / "app.log").read_text(encoding="utf-8").splitlines()
         auth = (sandbox / LOGS / "auth.log").read_text(encoding="utf-8").splitlines()
+        if len(app) < 250 or len(auth) < 150:
+            raise RuntimeError("log fixtures are too short to demonstrate useful paging")
         checks = (
             ("cat playground/logs/app.log", app),
             ("head -n 2 playground/logs/app.log", app[:2]),

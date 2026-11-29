@@ -1,0 +1,4 @@
+# Synthetic archived configuration
+app_name=atlas-demo
+log_level=DEBUG
+retry_limit=2

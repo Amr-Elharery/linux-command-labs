@@ -1,6 +1,61 @@
-employee_id,name,department,role,status
-E1001,Synthetic User One,Engineering,Analyst,active
-E1002,Synthetic User Two,Support,Technician,active
-E1003,Synthetic User Three,Engineering,Developer,inactive
-E1004,Synthetic User Four,Finance,Analyst,active
-E1005,Synthetic User Five,Support,Developer,active
+employee_id,name,department,role,status,department_id
+E1001,Avery Sample,Engineering,Analyst,active,D10
+E1002,Blake Example,Support,Technician,active,D20
+E1003,Casey Demo,Finance,Developer,active,D30
+E1004,Drew Fiction,Operations,Coordinator,active,D40
+E1005,Emery Practice,Security,Researcher,active,D50
+E1006,Finley Sample,Research,Reviewer,active,D60
+E1007,Synthetic Colleague 07,Marketing,Analyst,inactive,D70
+E1008,Synthetic Colleague 08,Quality,Technician,active,D80
+E1009,Synthetic Colleague 09,Engineering,Developer,active,D10
+E1010,Synthetic Colleague 10,Support,Coordinator,active,D20
+E1011,Synthetic Colleague 11,Finance,Researcher,active,D30
+E1012,Synthetic Colleague 12,Operations,Reviewer,active,D40
+E1013,Synthetic Colleague 13,Security,Analyst,active,D50
+E1014,Synthetic Colleague 14,Research,Technician,inactive,D60
+E1015,Synthetic Colleague 15,Marketing,Developer,active,D70
+E1016,Synthetic Colleague 16,Quality,Coordinator,active,D80
+E1017,Synthetic Colleague 17,Engineering,Researcher,active,D10
+E1018,Synthetic Colleague 18,Support,Reviewer,active,D20
+E1019,Synthetic Colleague 19,Finance,Analyst,active,D30
+E1020,Synthetic Colleague 20,Operations,Technician,active,D40
+E1021,Synthetic Colleague 21,Security,Developer,inactive,D50
+E1022,Synthetic Colleague 22,Research,Coordinator,active,D60
+E1023,Synthetic Colleague 23,Marketing,Researcher,active,D70
+E1024,Synthetic Colleague 24,Quality,Reviewer,active,D80
+E1025,Synthetic Colleague 25,Engineering,Analyst,active,D10
+E1026,Synthetic Colleague 26,Support,Technician,active,D20
+E1027,Synthetic Colleague 27,Finance,Developer,active,D30
+E1028,Synthetic Colleague 28,Operations,Coordinator,inactive,D40
+E1029,Synthetic Colleague 29,Security,Researcher,active,D50
+E1030,Synthetic Colleague 30,Research,Reviewer,active,D60
+E1031,Synthetic Colleague 31,Marketing,Analyst,active,D70
+E1032,Synthetic Colleague 32,Quality,Technician,active,D80
+E1033,Synthetic Colleague 33,Engineering,Developer,active,D10
+E1034,Synthetic Colleague 34,Support,Coordinator,active,D20
+E1035,Synthetic Colleague 35,Finance,Researcher,inactive,D30
+E1036,Synthetic Colleague 36,Operations,Reviewer,active,D40
+E1037,Synthetic Colleague 37,Security,Analyst,active,D50
+E1038,Synthetic Colleague 38,Research,Technician,active,D60
+E1039,Synthetic Colleague 39,Marketing,Developer,active,D70
+E1040,Synthetic Colleague 40,Quality,Coordinator,active,D80
+E1041,Synthetic Colleague 41,Engineering,Researcher,active,D10
+E1042,Synthetic Colleague 42,Support,Reviewer,inactive,D20
+E1043,Synthetic Colleague 43,Finance,Analyst,active,D30
+E1044,Synthetic Colleague 44,Operations,Technician,active,D40
+E1045,Synthetic Colleague 45,Security,Developer,active,D50
+E1046,Synthetic Colleague 46,Research,Coordinator,active,D60
+E1047,Synthetic Colleague 47,Marketing,Researcher,active,D70
+E1048,Synthetic Colleague 48,Quality,Reviewer,active,D80
+E1049,Synthetic Colleague 49,Engineering,Analyst,inactive,D10
+E1050,Synthetic Colleague 50,Support,Technician,active,D20
+E1051,Synthetic Colleague 51,Finance,Developer,active,D30
+E1052,Synthetic Colleague 52,Operations,Coordinator,active,D40
+E1053,Synthetic Colleague 53,Security,Researcher,active,D50
+E1054,Synthetic Colleague 54,Research,Reviewer,active,D60
+E1055,Synthetic Colleague 55,Marketing,Analyst,active,D70
+E1056,Synthetic Colleague 56,Quality,Technician,inactive,D80
+E1057,Synthetic Colleague 57,Engineering,Developer,active,D10
+E1058,Synthetic Colleague 58,Support,Coordinator,active,D20
+E1059,Synthetic Colleague 59,Finance,Researcher,active,D30
+E1060,Synthetic Colleague 60,Operations,Reviewer,active,D40

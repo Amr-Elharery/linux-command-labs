@@ -44,11 +44,11 @@ When no file is named, grep reads standard input. A pipe (`|`) connects one comm
 ## Examples
 
 ```bash
-grep -n 'ERROR' playground/logs/app.log
+grep -n 'ERROR' playground/logs/app.log | head -n 1
 ```
 
 ```text
-2025-03-08T09:15:15Z ERROR request timed out
+5:2025-03-08T08:32:00Z ERROR service=search component=scheduler request=req-00005 request timed out
 ```
 
 The line is printed because its text matches. Grep exits 0 when it finds a match, 1 when it finds none, and a larger status for an error.
@@ -58,9 +58,9 @@ grep -i -E 'warn|error' playground/logs/app.log
 ```
 
 ```text
-2025-03-08T09:14:00Z WARN cache refresh delayed
-2025-03-08T09:15:15Z ERROR request timed out
-2025-03-08T09:16:30Z WARN retry limit approaching
+2025-03-08T08:24:00Z WARN service=worker component=database request=req-00004 slow response observed
+2025-03-08T08:32:00Z ERROR service=search component=scheduler request=req-00005 request timed out
+2025-03-08T09:04:00Z WARN service=worker component=database request=req-00009 cache refresh delayed
 ```
 
 ```bash
@@ -71,10 +71,10 @@ Shows the synthetic failed-password record(s) from auth.log. Recursive search is
 
 ```bash
 grep -c 'ERROR' playground/logs/app.log
-grep -F 'service started' playground/logs/app.log
+grep -F 'request timed out' playground/logs/app.log | head -n 1
 ```
 
-The first command prints `1`; the second searches for literal text rather than interpreting a regular expression.
+The first command prints `30`; the second searches for literal text rather than interpreting a regular expression.
 
 ## Practical scenario
 

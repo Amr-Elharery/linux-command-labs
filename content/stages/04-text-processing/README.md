@@ -28,4 +28,4 @@ Use small tools in pipelines to search, count, extract, sort, compare, join, and
 
 Run commands from the repository root. Fixtures in `playground/logs/` and `playground/data/` are synthetic. Derived files, if needed, belong under the disposable `playground/projects/organization-lab/` tree. The examples avoid redirection into original fixtures. Reset disposable work with `bash setup/reset-lab.sh --yes && bash setup/setup.sh`.
 
-Pipelines pass stdout to stdin. The examples use quoted patterns/awk programs and quote paths with spaces. The CSVs are deliberately simple; `cut`, `join`, and `awk -F,` do not implement full CSV quoting rules.
+The deterministic datasets contain 60 employees, 120 transactions, and 8 departments with valid employee and department ID relationships; `awk` reports 52 active employees and 4908.21 in complete transactions. See the [31-command fixture map](../../../docs/COMMAND_COVERAGE.md) for details. Pipelines pass stdout to stdin. The examples use quoted patterns/awk programs and quote paths with spaces. The CSVs are deliberately simple; `cut`, `join`, and `awk -F,` do not implement full CSV quoting rules.

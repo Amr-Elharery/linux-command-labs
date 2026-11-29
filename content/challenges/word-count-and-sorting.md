@@ -49,7 +49,7 @@ For filenames, use `find ... -print0 | xargs -0`. A grep no-match status is 1, a
 
 ## Expected result and validation
 
-Results should agree with the fixed fixture rows. The completed transaction total is 54.75; there are four active employees; department counts are Engineering 2, Finance 1, Support 2. Join output order follows the sorted keys. The task can be repeated without changing fixtures.
+The fixture has 60 employees, 120 transactions, and eight departments. Employee department counts are 8 each for Engineering, Finance, Operations, and Support; the other four departments have 7 each. Transaction status counts are 60 complete and 20 each pending, failed, and refunded. The completed amount total is 4908.21. Numeric amount sorting places the zero amount first. The task is read-only and repeatable.
 
 ## Solution
 

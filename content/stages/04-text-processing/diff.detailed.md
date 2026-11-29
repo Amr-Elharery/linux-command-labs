@@ -54,6 +54,12 @@ diff -q playground/projects/atlas/src/README.txt playground/projects/atlas/src/t
 
 Reports that the two text files differ.
 
+Compare the synthetic release-note versions; quote both paths because they contain spaces:
+
+```bash
+diff -u "playground/projects/atlas/docs/release notes 1.1.txt" "playground/projects/atlas/docs/release notes.txt" || test "$?" -eq 1
+```
+
 ## Practical scenario
 
 Compare two small text streams or project fixtures without altering them. Use unified output to see changed lines.

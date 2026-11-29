@@ -1,0 +1,4 @@
+Atlas release notes
+Version: 1.2.0
+Status: staged
+Owner: synthetic release team

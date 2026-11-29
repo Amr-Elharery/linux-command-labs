@@ -40,13 +40,13 @@ A pipeline connects one program's standard output to the next program's standard
 wc -l playground/logs/app.log
 ```
 
-5 playground/logs/app.log
+300 playground/logs/app.log
 
 ```bash
 grep -i 'warn' playground/logs/app.log | wc -l
 ```
 
-2
+60
 
 ```bash
 wc -w < playground/projects/atlas/src/tasks.txt

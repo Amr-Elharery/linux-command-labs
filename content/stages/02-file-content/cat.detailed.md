@@ -38,13 +38,13 @@ With no file, `cat` reads standard input. That can wait for keyboard input until
 
 ## Examples
 
-Display the five-line synthetic application log:
+Display the synthetic application log (300 lines; this prints the whole file):
 
 ```bash
 cat playground/logs/app.log
 ```
 
-The output is the fixture's five records, from `INFO service started` through `WARN retry limit approaching`.
+The output is all 300 deterministic records. Prefer a pager when you need to navigate or search the full log.
 
 Number each application log line:
 
@@ -78,7 +78,7 @@ Use `cat` when the file is short and you want all of it at once, such as `app.co
 
 ## Practical scenario
 
-Read `playground/logs/app.log` once with `cat`, then inspect only the last two authentication events with the pipeline above. Both files are synthetic and read-only for this exercise.
+Use `cat` on the short `app.conf`, then inspect only the last two authentication events with the pipeline above. Both files are synthetic and read-only for this exercise.
 
 ## Common mistakes
 
@@ -96,7 +96,7 @@ Reading with `cat` does not modify a file. Keep examples scoped to `playground/`
 
 ### Guided practice
 
-1. Display `playground/logs/app.log` with `cat`.
+1. Display the short `app.conf` with `cat`, then use `cat` on `app.log` only if you intend to print all 300 lines.
 2. Number `playground/logs/auth.log` with `cat -n`.
 3. Read `playground/projects/atlas/config/app.conf` without editing it.
 

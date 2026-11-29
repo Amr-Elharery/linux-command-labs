@@ -26,7 +26,7 @@ related: [sort, cut, awk]
 join -t, -1 3 -2 2 <(tail -n +2 playground/data/employees.csv | sort -t, -k3,3) <(tail -n +2 playground/data/departments.csv | sort -t, -k2,2)
 ```
 
-Engineering employees match the Engineering department record; likewise Support and Finance.
+All 60 employee records match one of the 8 department records by name. The employee file also carries the corresponding department ID in its final field.
 
 ```bash
 printf 'A 1\nB 2\n' | sort > /dev/null

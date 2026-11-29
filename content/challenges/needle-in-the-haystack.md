@@ -49,7 +49,7 @@ For filenames, use `find ... -print0 | xargs -0`. A grep no-match status is 1, a
 
 ## Expected result and validation
 
-The application log contains 2 WARN lines and 1 ERROR line. The authentication log contains 2 lines matching `failed`, regardless of case. Matching-line output should reproduce the corresponding fixture records; the task is read-only and repeatable.
+The application log contains 60 WARN and 30 ERROR lines. The authentication log contains 36 lines matching `failed`, regardless of case. Matching-line output should reproduce the corresponding fixture records; the task is read-only and repeatable.
 
 ## Solution
 

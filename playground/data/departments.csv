@@ -1,4 +1,9 @@
 department_id,department_name,manager_id
 D10,Engineering,E1001
 D20,Support,E1002
-D30,Finance,E1004
+D30,Finance,E1003
+D40,Operations,E1004
+D50,Security,E1005
+D60,Research,E1006
+D70,Marketing,E1007
+D80,Quality,E1008
