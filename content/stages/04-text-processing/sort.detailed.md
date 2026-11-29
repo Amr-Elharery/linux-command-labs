@@ -40,7 +40,7 @@ By default, sort compares lines lexically according to locale. Numeric values sh
 tail -n +2 playground/data/employees.csv | cut -d, -f3 | sort | uniq -c
 ```
 
-2 Engineering; 2 Support; 1 Finance (display order may depend on locale).
+8 Engineering; 8 Finance; 7 Marketing; 8 Operations; 7 Quality; 7 Research; 7 Security; 8 Support (display order may depend on locale).
 
 ```bash
 tail -n +2 playground/data/transactions.csv | sort -t, -k5,5n

@@ -28,3 +28,4 @@ playground/tmp/
 playground/.local/
 *.swp
 *.bak
+!playground/projects/atlas/backups/app.conf.bak

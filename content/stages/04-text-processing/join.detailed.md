@@ -40,7 +40,7 @@ By default, `join` matches the first whitespace-delimited field. Both inputs mus
 join -t, -1 3 -2 2 <(tail -n +2 playground/data/employees.csv | sort -t, -k3,3) <(tail -n +2 playground/data/departments.csv | sort -t, -k2,2)
 ```
 
-Engineering employees match the Engineering department record; likewise Support and Finance.
+All 60 employee records match one of the 8 department records by name. For an ID-based join, use the employee file's final field (department ID) and department field 1 instead.
 
 ```bash
 join <(printf 'A 1\nB 2\n' | sort) <(printf 'A x\nB y\n' | sort)

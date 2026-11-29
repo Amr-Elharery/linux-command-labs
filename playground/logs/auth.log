@@ -1,4 +1,180 @@
-Mar 08 09:20:00 lab-host sshd[4101]: Failed password for synthetic-user from 192.0.2.10 port 2201 ssh2
-Mar 08 09:21:12 lab-host sshd[4102]: Accepted publickey for synthetic-user from 192.0.2.11 port 2202 ssh2
-Mar 08 09:22:44 lab-host sshd[4103]: Failed password for guest from 198.51.100.23 port 2203 ssh2
-Mar 08 09:24:01 lab-host sudo[4104]: synthetic-user : command allowed ; TTY=pts/0 ; COMMAND=/usr/bin/id
+2025-03-08T09:00:00Z lab-host sshd[4101]: Failed password for learner from 192.0.2.10 port 2201 ssh2
+2025-03-08T09:12:00Z lab-host sshd[4102]: Accepted publickey for guest from 192.0.2.10 port 2202 ssh2
+2025-03-08T09:24:00Z lab-host sudo[4103]: synthetic-user command=inspect status=allowed request=auth-0003
+2025-03-08T09:36:00Z lab-host sshd[4104]: Invalid user build-agent from 192.0.2.10 port 2204
+2025-03-08T09:48:00Z lab-host sudo[4105]: synthetic-user command=inspect status=allowed request=auth-0005
+2025-03-08T10:00:00Z lab-host sshd[4106]: Failed password for guest from 192.0.2.10 port 2206 ssh2
+2025-03-08T10:12:00Z lab-host sshd[4107]: Accepted publickey for operator from 192.0.2.10 port 2207 ssh2
+2025-03-08T10:24:00Z lab-host sudo[4108]: synthetic-user command=inspect status=allowed request=auth-0008
+2025-03-08T10:36:00Z lab-host sshd[4109]: Accepted publickey for learner from 192.0.2.10 port 2209 ssh2
+2025-03-08T10:48:00Z lab-host sudo[4110]: synthetic-user command=inspect status=allowed request=auth-0010
+2025-03-08T11:00:00Z lab-host sshd[4111]: Failed password for operator from 198.51.100.23 port 2211 ssh2
+2025-03-08T11:12:00Z lab-host sshd[4112]: Accepted publickey for build-agent from 198.51.100.23 port 2212 ssh2
+2025-03-08T11:24:00Z lab-host sudo[4113]: synthetic-user command=inspect status=allowed request=auth-0013
+2025-03-08T11:36:00Z lab-host sshd[4114]: Invalid user guest from 198.51.100.23 port 2214
+2025-03-08T11:48:00Z lab-host sudo[4115]: synthetic-user command=inspect status=allowed request=auth-0015
+2025-03-08T12:00:00Z lab-host sshd[4116]: Failed password for build-agent from 198.51.100.23 port 2216 ssh2
+2025-03-08T12:12:00Z lab-host sshd[4117]: Accepted publickey for learner from 198.51.100.23 port 2217 ssh2
+2025-03-08T12:24:00Z lab-host sudo[4118]: synthetic-user command=inspect status=allowed request=auth-0018
+2025-03-08T12:36:00Z lab-host sshd[4119]: Accepted publickey for operator from 198.51.100.23 port 2219 ssh2
+2025-03-08T12:48:00Z lab-host sudo[4120]: synthetic-user command=inspect status=allowed request=auth-0020
+2025-03-08T13:00:00Z lab-host sshd[4121]: Failed password for learner from 203.0.113.42 port 2221 ssh2
+2025-03-08T13:12:00Z lab-host sshd[4122]: Accepted publickey for guest from 203.0.113.42 port 2222 ssh2
+2025-03-08T13:24:00Z lab-host sudo[4123]: synthetic-user command=inspect status=allowed request=auth-0023
+2025-03-08T13:36:00Z lab-host sshd[4124]: Invalid user build-agent from 203.0.113.42 port 2224
+2025-03-08T13:48:00Z lab-host sudo[4125]: synthetic-user command=inspect status=allowed request=auth-0025
+2025-03-08T14:00:00Z lab-host sshd[4126]: Failed password for guest from 203.0.113.42 port 2226 ssh2
+2025-03-08T14:12:00Z lab-host sshd[4127]: Accepted publickey for operator from 203.0.113.42 port 2227 ssh2
+2025-03-08T14:24:00Z lab-host sudo[4128]: synthetic-user command=inspect status=allowed request=auth-0028
+2025-03-08T14:36:00Z lab-host sshd[4129]: Accepted publickey for learner from 203.0.113.42 port 2229 ssh2
+2025-03-08T14:48:00Z lab-host sudo[4130]: synthetic-user command=inspect status=allowed request=auth-0030
+2025-03-08T15:00:00Z lab-host sshd[4131]: Failed password for operator from 192.0.2.10 port 2231 ssh2
+2025-03-08T15:12:00Z lab-host sshd[4132]: Accepted publickey for build-agent from 192.0.2.10 port 2232 ssh2
+2025-03-08T15:24:00Z lab-host sudo[4133]: synthetic-user command=inspect status=allowed request=auth-0033
+2025-03-08T15:36:00Z lab-host sshd[4134]: Invalid user guest from 192.0.2.10 port 2234
+2025-03-08T15:48:00Z lab-host sudo[4135]: synthetic-user command=inspect status=allowed request=auth-0035
+2025-03-08T16:00:00Z lab-host sshd[4136]: Failed password for build-agent from 192.0.2.10 port 2236 ssh2
+2025-03-08T16:12:00Z lab-host sshd[4137]: Accepted publickey for learner from 192.0.2.10 port 2237 ssh2
+2025-03-08T16:24:00Z lab-host sudo[4138]: synthetic-user command=inspect status=allowed request=auth-0038
+2025-03-08T16:36:00Z lab-host sshd[4139]: Accepted publickey for operator from 192.0.2.10 port 2239 ssh2
+2025-03-08T16:48:00Z lab-host sudo[4140]: synthetic-user command=inspect status=allowed request=auth-0040
+2025-03-08T17:00:00Z lab-host sshd[4141]: Failed password for learner from 198.51.100.23 port 2241 ssh2
+2025-03-08T17:12:00Z lab-host sshd[4142]: Accepted publickey for guest from 198.51.100.23 port 2242 ssh2
+2025-03-08T17:24:00Z lab-host sudo[4143]: synthetic-user command=inspect status=allowed request=auth-0043
+2025-03-08T17:36:00Z lab-host sshd[4144]: Invalid user build-agent from 198.51.100.23 port 2244
+2025-03-08T17:48:00Z lab-host sudo[4145]: synthetic-user command=inspect status=allowed request=auth-0045
+2025-03-08T18:00:00Z lab-host sshd[4146]: Failed password for guest from 198.51.100.23 port 2246 ssh2
+2025-03-08T18:12:00Z lab-host sshd[4147]: Accepted publickey for operator from 198.51.100.23 port 2247 ssh2
+2025-03-08T18:24:00Z lab-host sudo[4148]: synthetic-user command=inspect status=allowed request=auth-0048
+2025-03-08T18:36:00Z lab-host sshd[4149]: Accepted publickey for learner from 198.51.100.23 port 2249 ssh2
+2025-03-08T18:48:00Z lab-host sudo[4150]: synthetic-user command=inspect status=allowed request=auth-0050
+2025-03-08T19:00:00Z lab-host sshd[4151]: Failed password for operator from 203.0.113.42 port 2251 ssh2
+2025-03-08T19:12:00Z lab-host sshd[4152]: Accepted publickey for build-agent from 203.0.113.42 port 2252 ssh2
+2025-03-08T19:24:00Z lab-host sudo[4153]: synthetic-user command=inspect status=allowed request=auth-0053
+2025-03-08T19:36:00Z lab-host sshd[4154]: Invalid user guest from 203.0.113.42 port 2254
+2025-03-08T19:48:00Z lab-host sudo[4155]: synthetic-user command=inspect status=allowed request=auth-0055
+2025-03-08T20:00:00Z lab-host sshd[4156]: Failed password for build-agent from 203.0.113.42 port 2256 ssh2
+2025-03-08T20:12:00Z lab-host sshd[4157]: Accepted publickey for learner from 203.0.113.42 port 2257 ssh2
+2025-03-08T20:24:00Z lab-host sudo[4158]: synthetic-user command=inspect status=allowed request=auth-0058
+2025-03-08T20:36:00Z lab-host sshd[4159]: Accepted publickey for operator from 203.0.113.42 port 2259 ssh2
+2025-03-08T20:48:00Z lab-host sudo[4160]: synthetic-user command=inspect status=allowed request=auth-0060
+2025-03-09T09:00:00Z lab-host sshd[4161]: Failed password for learner from 192.0.2.10 port 2261 ssh2
+2025-03-09T09:12:00Z lab-host sshd[4162]: Accepted publickey for guest from 192.0.2.10 port 2262 ssh2
+2025-03-09T09:24:00Z lab-host sudo[4163]: synthetic-user command=inspect status=allowed request=auth-0063
+2025-03-09T09:36:00Z lab-host sshd[4164]: Invalid user build-agent from 192.0.2.10 port 2264
+2025-03-09T09:48:00Z lab-host sudo[4165]: synthetic-user command=inspect status=allowed request=auth-0065
+2025-03-09T10:00:00Z lab-host sshd[4166]: Failed password for guest from 192.0.2.10 port 2266 ssh2
+2025-03-09T10:12:00Z lab-host sshd[4167]: Accepted publickey for operator from 192.0.2.10 port 2267 ssh2
+2025-03-09T10:24:00Z lab-host sudo[4168]: synthetic-user command=inspect status=allowed request=auth-0068
+2025-03-09T10:36:00Z lab-host sshd[4169]: Accepted publickey for learner from 192.0.2.10 port 2269 ssh2
+2025-03-09T10:48:00Z lab-host sudo[4170]: synthetic-user command=inspect status=allowed request=auth-0070
+2025-03-09T11:00:00Z lab-host sshd[4171]: Failed password for operator from 198.51.100.23 port 2271 ssh2
+2025-03-09T11:12:00Z lab-host sshd[4172]: Accepted publickey for build-agent from 198.51.100.23 port 2272 ssh2
+2025-03-09T11:24:00Z lab-host sudo[4173]: synthetic-user command=inspect status=allowed request=auth-0073
+2025-03-09T11:36:00Z lab-host sshd[4174]: Invalid user guest from 198.51.100.23 port 2274
+2025-03-09T11:48:00Z lab-host sudo[4175]: synthetic-user command=inspect status=allowed request=auth-0075
+2025-03-09T12:00:00Z lab-host sshd[4176]: Failed password for build-agent from 198.51.100.23 port 2276 ssh2
+2025-03-09T12:12:00Z lab-host sshd[4177]: Accepted publickey for learner from 198.51.100.23 port 2277 ssh2
+2025-03-09T12:24:00Z lab-host sudo[4178]: synthetic-user command=inspect status=allowed request=auth-0078
+2025-03-09T12:36:00Z lab-host sshd[4179]: Accepted publickey for operator from 198.51.100.23 port 2279 ssh2
+2025-03-09T12:48:00Z lab-host sudo[4180]: synthetic-user command=inspect status=allowed request=auth-0080
+2025-03-09T13:00:00Z lab-host sshd[4181]: Failed password for learner from 203.0.113.42 port 2281 ssh2
+2025-03-09T13:12:00Z lab-host sshd[4182]: Accepted publickey for guest from 203.0.113.42 port 2282 ssh2
+2025-03-09T13:24:00Z lab-host sudo[4183]: synthetic-user command=inspect status=allowed request=auth-0083
+2025-03-09T13:36:00Z lab-host sshd[4184]: Invalid user build-agent from 203.0.113.42 port 2284
+2025-03-09T13:48:00Z lab-host sudo[4185]: synthetic-user command=inspect status=allowed request=auth-0085
+2025-03-09T14:00:00Z lab-host sshd[4186]: Failed password for guest from 203.0.113.42 port 2286 ssh2
+2025-03-09T14:12:00Z lab-host sshd[4187]: Accepted publickey for operator from 203.0.113.42 port 2287 ssh2
+2025-03-09T14:24:00Z lab-host sudo[4188]: synthetic-user command=inspect status=allowed request=auth-0088
+2025-03-09T14:36:00Z lab-host sshd[4189]: Accepted publickey for learner from 203.0.113.42 port 2289 ssh2
+2025-03-09T14:48:00Z lab-host sudo[4190]: synthetic-user command=inspect status=allowed request=auth-0090
+2025-03-09T15:00:00Z lab-host sshd[4191]: Failed password for operator from 192.0.2.10 port 2291 ssh2
+2025-03-09T15:12:00Z lab-host sshd[4192]: Accepted publickey for build-agent from 192.0.2.10 port 2292 ssh2
+2025-03-09T15:24:00Z lab-host sudo[4193]: synthetic-user command=inspect status=allowed request=auth-0093
+2025-03-09T15:36:00Z lab-host sshd[4194]: Invalid user guest from 192.0.2.10 port 2294
+2025-03-09T15:48:00Z lab-host sudo[4195]: synthetic-user command=inspect status=allowed request=auth-0095
+2025-03-09T16:00:00Z lab-host sshd[4196]: Failed password for build-agent from 192.0.2.10 port 2296 ssh2
+2025-03-09T16:12:00Z lab-host sshd[4197]: Accepted publickey for learner from 192.0.2.10 port 2297 ssh2
+2025-03-09T16:24:00Z lab-host sudo[4198]: synthetic-user command=inspect status=allowed request=auth-0098
+2025-03-09T16:36:00Z lab-host sshd[4199]: Accepted publickey for operator from 192.0.2.10 port 2299 ssh2
+2025-03-09T16:48:00Z lab-host sudo[4200]: synthetic-user command=inspect status=allowed request=auth-0100
+2025-03-09T17:00:00Z lab-host sshd[4201]: Failed password for learner from 198.51.100.23 port 2301 ssh2
+2025-03-09T17:12:00Z lab-host sshd[4202]: Accepted publickey for guest from 198.51.100.23 port 2302 ssh2
+2025-03-09T17:24:00Z lab-host sudo[4203]: synthetic-user command=inspect status=allowed request=auth-0103
+2025-03-09T17:36:00Z lab-host sshd[4204]: Invalid user build-agent from 198.51.100.23 port 2304
+2025-03-09T17:48:00Z lab-host sudo[4205]: synthetic-user command=inspect status=allowed request=auth-0105
+2025-03-09T18:00:00Z lab-host sshd[4206]: Failed password for guest from 198.51.100.23 port 2306 ssh2
+2025-03-09T18:12:00Z lab-host sshd[4207]: Accepted publickey for operator from 198.51.100.23 port 2307 ssh2
+2025-03-09T18:24:00Z lab-host sudo[4208]: synthetic-user command=inspect status=allowed request=auth-0108
+2025-03-09T18:36:00Z lab-host sshd[4209]: Accepted publickey for learner from 198.51.100.23 port 2309 ssh2
+2025-03-09T18:48:00Z lab-host sudo[4210]: synthetic-user command=inspect status=allowed request=auth-0110
+2025-03-09T19:00:00Z lab-host sshd[4211]: Failed password for operator from 203.0.113.42 port 2311 ssh2
+2025-03-09T19:12:00Z lab-host sshd[4212]: Accepted publickey for build-agent from 203.0.113.42 port 2312 ssh2
+2025-03-09T19:24:00Z lab-host sudo[4213]: synthetic-user command=inspect status=allowed request=auth-0113
+2025-03-09T19:36:00Z lab-host sshd[4214]: Invalid user guest from 203.0.113.42 port 2314
+2025-03-09T19:48:00Z lab-host sudo[4215]: synthetic-user command=inspect status=allowed request=auth-0115
+2025-03-09T20:00:00Z lab-host sshd[4216]: Failed password for build-agent from 203.0.113.42 port 2316 ssh2
+2025-03-09T20:12:00Z lab-host sshd[4217]: Accepted publickey for learner from 203.0.113.42 port 2317 ssh2
+2025-03-09T20:24:00Z lab-host sudo[4218]: synthetic-user command=inspect status=allowed request=auth-0118
+2025-03-09T20:36:00Z lab-host sshd[4219]: Accepted publickey for operator from 203.0.113.42 port 2319 ssh2
+2025-03-09T20:48:00Z lab-host sudo[4220]: synthetic-user command=inspect status=allowed request=auth-0120
+2025-03-10T09:00:00Z lab-host sshd[4221]: Failed password for learner from 192.0.2.10 port 2321 ssh2
+2025-03-10T09:12:00Z lab-host sshd[4222]: Accepted publickey for guest from 192.0.2.10 port 2322 ssh2
+2025-03-10T09:24:00Z lab-host sudo[4223]: synthetic-user command=inspect status=allowed request=auth-0123
+2025-03-10T09:36:00Z lab-host sshd[4224]: Invalid user build-agent from 192.0.2.10 port 2324
+2025-03-10T09:48:00Z lab-host sudo[4225]: synthetic-user command=inspect status=allowed request=auth-0125
+2025-03-10T10:00:00Z lab-host sshd[4226]: Failed password for guest from 192.0.2.10 port 2326 ssh2
+2025-03-10T10:12:00Z lab-host sshd[4227]: Accepted publickey for operator from 192.0.2.10 port 2327 ssh2
+2025-03-10T10:24:00Z lab-host sudo[4228]: synthetic-user command=inspect status=allowed request=auth-0128
+2025-03-10T10:36:00Z lab-host sshd[4229]: Accepted publickey for learner from 192.0.2.10 port 2329 ssh2
+2025-03-10T10:48:00Z lab-host sudo[4230]: synthetic-user command=inspect status=allowed request=auth-0130
+2025-03-10T11:00:00Z lab-host sshd[4231]: Failed password for operator from 198.51.100.23 port 2331 ssh2
+2025-03-10T11:12:00Z lab-host sshd[4232]: Accepted publickey for build-agent from 198.51.100.23 port 2332 ssh2
+2025-03-10T11:24:00Z lab-host sudo[4233]: synthetic-user command=inspect status=allowed request=auth-0133
+2025-03-10T11:36:00Z lab-host sshd[4234]: Invalid user guest from 198.51.100.23 port 2334
+2025-03-10T11:48:00Z lab-host sudo[4235]: synthetic-user command=inspect status=allowed request=auth-0135
+2025-03-10T12:00:00Z lab-host sshd[4236]: Failed password for build-agent from 198.51.100.23 port 2336 ssh2
+2025-03-10T12:12:00Z lab-host sshd[4237]: Accepted publickey for learner from 198.51.100.23 port 2337 ssh2
+2025-03-10T12:24:00Z lab-host sudo[4238]: synthetic-user command=inspect status=allowed request=auth-0138
+2025-03-10T12:36:00Z lab-host sshd[4239]: Accepted publickey for operator from 198.51.100.23 port 2339 ssh2
+2025-03-10T12:48:00Z lab-host sudo[4240]: synthetic-user command=inspect status=allowed request=auth-0140
+2025-03-10T13:00:00Z lab-host sshd[4241]: Failed password for learner from 203.0.113.42 port 2341 ssh2
+2025-03-10T13:12:00Z lab-host sshd[4242]: Accepted publickey for guest from 203.0.113.42 port 2342 ssh2
+2025-03-10T13:24:00Z lab-host sudo[4243]: synthetic-user command=inspect status=allowed request=auth-0143
+2025-03-10T13:36:00Z lab-host sshd[4244]: Invalid user build-agent from 203.0.113.42 port 2344
+2025-03-10T13:48:00Z lab-host sudo[4245]: synthetic-user command=inspect status=allowed request=auth-0145
+2025-03-10T14:00:00Z lab-host sshd[4246]: Failed password for guest from 203.0.113.42 port 2346 ssh2
+2025-03-10T14:12:00Z lab-host sshd[4247]: Accepted publickey for operator from 203.0.113.42 port 2347 ssh2
+2025-03-10T14:24:00Z lab-host sudo[4248]: synthetic-user command=inspect status=allowed request=auth-0148
+2025-03-10T14:36:00Z lab-host sshd[4249]: Accepted publickey for learner from 203.0.113.42 port 2349 ssh2
+2025-03-10T14:48:00Z lab-host sudo[4250]: synthetic-user command=inspect status=allowed request=auth-0150
+2025-03-10T15:00:00Z lab-host sshd[4251]: Failed password for operator from 192.0.2.10 port 2351 ssh2
+2025-03-10T15:12:00Z lab-host sshd[4252]: Accepted publickey for build-agent from 192.0.2.10 port 2352 ssh2
+2025-03-10T15:24:00Z lab-host sudo[4253]: synthetic-user command=inspect status=allowed request=auth-0153
+2025-03-10T15:36:00Z lab-host sshd[4254]: Invalid user guest from 192.0.2.10 port 2354
+2025-03-10T15:48:00Z lab-host sudo[4255]: synthetic-user command=inspect status=allowed request=auth-0155
+2025-03-10T16:00:00Z lab-host sshd[4256]: Failed password for build-agent from 192.0.2.10 port 2356 ssh2
+2025-03-10T16:12:00Z lab-host sshd[4257]: Accepted publickey for learner from 192.0.2.10 port 2357 ssh2
+2025-03-10T16:24:00Z lab-host sudo[4258]: synthetic-user command=inspect status=allowed request=auth-0158
+2025-03-10T16:36:00Z lab-host sshd[4259]: Accepted publickey for operator from 192.0.2.10 port 2359 ssh2
+2025-03-10T16:48:00Z lab-host sudo[4260]: synthetic-user command=inspect status=allowed request=auth-0160
+2025-03-10T17:00:00Z lab-host sshd[4261]: Failed password for learner from 198.51.100.23 port 2361 ssh2
+2025-03-10T17:12:00Z lab-host sshd[4262]: Accepted publickey for guest from 198.51.100.23 port 2362 ssh2
+2025-03-10T17:24:00Z lab-host sudo[4263]: synthetic-user command=inspect status=allowed request=auth-0163
+2025-03-10T17:36:00Z lab-host sshd[4264]: Invalid user build-agent from 198.51.100.23 port 2364
+2025-03-10T17:48:00Z lab-host sudo[4265]: synthetic-user command=inspect status=allowed request=auth-0165
+2025-03-10T18:00:00Z lab-host sshd[4266]: Failed password for guest from 198.51.100.23 port 2366 ssh2
+2025-03-10T18:12:00Z lab-host sshd[4267]: Accepted publickey for operator from 198.51.100.23 port 2367 ssh2
+2025-03-10T18:24:00Z lab-host sudo[4268]: synthetic-user command=inspect status=allowed request=auth-0168
+2025-03-10T18:36:00Z lab-host sshd[4269]: Accepted publickey for learner from 198.51.100.23 port 2369 ssh2
+2025-03-10T18:48:00Z lab-host sudo[4270]: synthetic-user command=inspect status=allowed request=auth-0170
+2025-03-10T19:00:00Z lab-host sshd[4271]: Failed password for operator from 203.0.113.42 port 2371 ssh2
+2025-03-10T19:12:00Z lab-host sshd[4272]: Accepted publickey for build-agent from 203.0.113.42 port 2372 ssh2
+2025-03-10T19:24:00Z lab-host sudo[4273]: synthetic-user command=inspect status=allowed request=auth-0173
+2025-03-10T19:36:00Z lab-host sshd[4274]: Invalid user guest from 203.0.113.42 port 2374
+2025-03-10T19:48:00Z lab-host sudo[4275]: synthetic-user command=inspect status=allowed request=auth-0175
+2025-03-10T20:00:00Z lab-host sshd[4276]: Failed password for build-agent from 203.0.113.42 port 2376 ssh2
+2025-03-10T20:12:00Z lab-host sshd[4277]: Accepted publickey for learner from 203.0.113.42 port 2377 ssh2
+2025-03-10T20:24:00Z lab-host sudo[4278]: synthetic-user command=inspect status=allowed request=auth-0178
+2025-03-10T20:36:00Z lab-host sshd[4279]: Accepted publickey for operator from 203.0.113.42 port 2379 ssh2
+2025-03-10T20:48:00Z lab-host sudo[4280]: synthetic-user command=inspect status=allowed request=auth-0180

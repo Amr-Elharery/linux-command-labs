@@ -25,7 +25,7 @@ if [[ -e "$PLAYGROUND/logs/app.log" && ! -f "$PLAYGROUND/logs/app.log" ]]; then
   fail "expected a regular preserved fixture: $PLAYGROUND/logs/app.log"
 fi
 
-managed_dirs=(logs data projects backups projects/atlas projects/atlas/src projects/atlas/config projects/organization-lab)
+managed_dirs=(logs data projects backups projects/atlas projects/atlas/src projects/atlas/config projects/atlas/docs projects/atlas/backups projects/atlas/archive projects/organization-lab)
 for relative in "${managed_dirs[@]}"; do
   path="$PLAYGROUND/$relative"
   [[ ! -L "$path" ]] || fail "refusing symlinked managed path: $path"
@@ -48,10 +48,18 @@ managed_files=(
   data/employees.csv
   data/transactions.csv
   data/departments.csv
+  projects/atlas/.project-index
+  projects/atlas/archive/.gitkeep
   projects/atlas/README.md
   projects/atlas/src/README.txt
   projects/atlas/src/tasks.txt
+  projects/atlas/src/health-check.sh
   projects/atlas/config/app.conf
+  projects/atlas/config/staging.conf
+  projects/atlas/docs/README.md
+  'projects/atlas/docs/release notes.txt'
+  'projects/atlas/docs/release notes 1.1.txt'
+  projects/atlas/backups/app.conf.bak
   backups/atlas-backup-note.txt
 )
 for relative in "${managed_files[@]}"; do
@@ -73,7 +81,7 @@ done
 
 # Remove only now-empty sample project directories; preserve unknown files and
 # all top-level playground directories, including any user-created content.
-for relative in projects/atlas/src projects/atlas/config projects/atlas; do
+for relative in projects/atlas/src projects/atlas/config projects/atlas/docs projects/atlas/backups projects/atlas/archive projects/atlas; do
   path="$PLAYGROUND/$relative"
   if [[ -d "$path" ]]; then rmdir -- "$path" 2>/dev/null || true; fi
 done

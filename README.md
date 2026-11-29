@@ -41,7 +41,7 @@ progress/                  Progress template; no personal data committed
 
 ## Local practice setup
 
-Prerequisites: Kali Linux or Ubuntu 22.04, Bash, and the commands listed by the environment verifier. Clone this repository, then from any working directory run:
+Prerequisites: Kali Linux or Ubuntu 22.04, Bash, Python 3, and the commands listed by the environment verifier. Clone this repository, then from any working directory run:
 
 ```bash
 git clone <repository-url>
@@ -50,7 +50,7 @@ bash setup/verify-environment.sh
 bash setup/setup.sh
 ```
 
-The setup creates deterministic synthetic logs, CSV datasets, and project files under `playground/`. It preserves the existing `playground/logs/app.log` sample. No `sudo` or package installation is used. To remove only generated fixtures, run `bash setup/reset-lab.sh` and confirm, or pass `--yes` for a non-interactive reset. Reset preserves `app.log`, unknown files, and the playground directories. See [Playground setup and safety](docs/PLAYGROUND.md) for the full contract and test instructions.
+The setup creates deterministic synthetic fixtures under `playground/`: 300 application log records, 180 authentication records, 60 employees, 120 transactions, 8 departments, and a nested mixed-type project tree. It preserves the existing `playground/logs/app.log` sample and restores the known fixture if that file is missing. No `sudo` or package installation is used. To remove only generated fixtures, run `bash setup/reset-lab.sh` and confirm, or pass `--yes` for a non-interactive reset. Reset preserves `app.log`, unknown files, and the playground directories. See [Playground setup and safety](docs/PLAYGROUND.md) and the [31-command fixture map](docs/COMMAND_COVERAGE.md) for the inventory and test instructions.
 
 ## Web app
 
@@ -68,6 +68,10 @@ Open the local URL printed by Next.js (normally `http://localhost:3000`). The si
 Browse concise stage references at `/cheatsheets`; each stage sheet links to the corresponding Detailed and Revision guides.
 
 Personal progress must not be uploaded or committed by default.
+
+## Linux CI validation
+
+GitHub Actions runs the playground lifecycle, fixture/data checks, content validator, all stage example runners, and web test/lint/typecheck/build on `ubuntu-latest`. See [Linux validation](docs/LINUX_VALIDATION.md) for the workflow, equivalent local Linux commands, failure guidance, and the separate interactive pager checklist. CI does not verify interactive pager keys and does not publish or deploy the application.
 
 ## Development status
 

@@ -46,7 +46,7 @@ printf '%s\n' Support Engineering Support | sort | uniq -c
 cut -d, -f3 playground/data/employees.csv | tail -n +2 | sort | uniq -c
 ```
 
-2 Engineering; 1 Finance; 2 Support
+8 Engineering; 8 Finance; 7 Marketing; 8 Operations; 7 Quality; 7 Research; 7 Security; 8 Support
 
 ```bash
 printf '%s\n' error warning error | uniq

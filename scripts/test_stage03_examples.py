@@ -81,7 +81,7 @@ def verify_search_results() -> None:
         checks = (
             ("find playground -type f -name 'app.log' -print", {"playground/logs/app.log"}),
             ("find playground/projects/atlas -maxdepth 1 -type d -print",
-             {"playground/projects/atlas", "playground/projects/atlas/src", "playground/projects/atlas/config"}),
+             {"playground/projects/atlas", "playground/projects/atlas/src", "playground/projects/atlas/config", "playground/projects/atlas/docs", "playground/projects/atlas/backups", "playground/projects/atlas/archive"}),
             ("find playground/data -type f -iname '*.CSV' -print",
              {path for path in files if path.startswith("playground/data/") and path.lower().endswith(".csv")}),
             ("find playground -type f -size +200c -print",

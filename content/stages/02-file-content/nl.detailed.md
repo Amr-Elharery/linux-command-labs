@@ -70,7 +70,7 @@ The pipeline numbers the selected output starting at 1; it does not preserve ori
 
 ## Practical scenario
 
-Number `auth.log` with `nl -ba` before discussing which synthetic entries report failed authentication, an accepted key, or a local command. This keeps references stable for the four-line fixture.
+Number `auth.log` with `nl -ba` before discussing which synthetic entries report failed authentication, an accepted key, or a local command. The 180-line fixture gives each event a stable source line number.
 
 ## Common mistakes
 

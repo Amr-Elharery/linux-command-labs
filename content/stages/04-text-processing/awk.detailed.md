@@ -46,13 +46,13 @@ Prints each employee name and department.
 awk -F, 'NR > 1 && $6 == "complete" { total += $5; count++ } END { printf "completed total: %.2f (%d rows)\n", total, count }' playground/data/transactions.csv
 ```
 
-completed total: 54.75 (3 rows)
+completed total: 4908.21 (60 rows)
 
 ```bash
 awk -F, 'BEGIN { FS=","; OFS=" | "; print "DEPARTMENT", "COUNT" } NR > 1 { count[$3]++ } END { for (d in count) printf "%s%s%d\n", d, OFS, count[d] }' playground/data/employees.csv
 ```
 
-Department counts in unspecified map iteration order; values are Engineering 2, Support 2, Finance 1.
+Department counts are in unspecified map iteration order: Engineering, Finance, Operations, and Support have 8 employees each; Marketing, Quality, Research, and Security have 7 each.
 
 ## Practical scenario
 
@@ -80,7 +80,7 @@ All file examples read synthetic files beneath `playground/`. The only pipelines
 
 ### Independent practice
 
-Calculate active employee counts and completed transaction totals. Format currency with two decimal places and verify total 54.75.
+Calculate active employee counts by department and completed transaction totals. Format currency with two decimal places and verify total 4908.21.
 
 ### Combination challenge
 

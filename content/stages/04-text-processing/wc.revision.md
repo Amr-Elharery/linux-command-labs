@@ -26,7 +26,7 @@ related: [grep, awk, cut]
 wc -l playground/logs/app.log
 ```
 
-5 playground/logs/app.log
+300 playground/logs/app.log
 
 ```bash
 grep -i 'warn' playground/logs/app.log | wc -l

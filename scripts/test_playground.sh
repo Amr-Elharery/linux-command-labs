@@ -10,8 +10,9 @@ pass() { printf '[PASS] %s\n' "$*"; }
 fail() { printf '[FAIL] %s\n' "$*" >&2; exit 1; }
 copy_minimal_repo() {
   local target="$1"
-  mkdir -p -- "$target/setup" "$target/playground"
-  cp -- "$SOURCE_ROOT/setup/setup.sh" "$SOURCE_ROOT/setup/reset-lab.sh" "$target/setup/"
+  mkdir -p -- "$target/setup" "$target/playground" "$target/scripts"
+  cp -- "$SOURCE_ROOT/setup/setup.sh" "$SOURCE_ROOT/setup/reset-lab.sh" "$SOURCE_ROOT/setup/generate_fixtures.py" "$target/setup/"
+  cp -- "$SOURCE_ROOT/scripts/test_playground_data.py" "$target/scripts/"
   cp -a -- "$SOURCE_ROOT/playground/." "$target/playground/"
 }
 snapshot() {
@@ -32,14 +33,21 @@ pass 'setup is idempotent across two runs'
 cmp -s "$original_log" "$repo/playground/logs/app.log" || fail 'setup changed the original app.log fixture'
 pass 'existing app.log fixture is preserved'
 
-[[ "$(wc -l < "$repo/playground/data/employees.csv")" -eq 6 ]] || fail 'employee dataset row count mismatch'
-[[ "$(wc -l < "$repo/playground/data/transactions.csv")" -eq 6 ]] || fail 'transaction dataset row count mismatch'
-[[ "$(wc -l < "$repo/playground/logs/auth.log")" -eq 4 ]] || fail 'authentication fixture row count mismatch'
+[[ "$(wc -l < "$repo/playground/logs/app.log")" -eq 300 ]] || fail 'application fixture row count mismatch'
+[[ "$(wc -l < "$repo/playground/data/employees.csv")" -eq 61 ]] || fail 'employee dataset row count mismatch'
+[[ "$(wc -l < "$repo/playground/data/transactions.csv")" -eq 121 ]] || fail 'transaction dataset row count mismatch'
+[[ "$(wc -l < "$repo/playground/data/departments.csv")" -eq 9 ]] || fail 'department dataset row count mismatch'
+[[ "$(wc -l < "$repo/playground/logs/auth.log")" -eq 180 ]] || fail 'authentication fixture row count mismatch'
 grep -Fq '192.0.2.10' "$repo/playground/logs/auth.log" || fail 'synthetic documentation-range address missing'
-grep -Fq 'Synthetic User One' "$repo/playground/data/employees.csv" || fail 'synthetic employee fixture missing'
-grep -Fq 'A100,notebook' "$repo/playground/data/transactions.csv" || fail 'synthetic transaction fixture missing'
-[[ -f "$repo/playground/projects/atlas/src/tasks.txt" && -f "$repo/playground/backups/atlas-backup-note.txt" ]] || fail 'project fixtures missing'
+grep -Fq 'Avery Sample,Engineering' "$repo/playground/data/employees.csv" || fail 'synthetic employee fixture missing'
+grep -Fq 'T5001,E1001,notebook' "$repo/playground/data/transactions.csv" || fail 'synthetic transaction fixture missing'
+grep -Fq 'T5001,E1001' "$repo/playground/data/transactions.csv" || fail 'transaction employee reference missing'
+grep -Fq 'E1001,Avery Sample' "$repo/playground/data/employees.csv" || fail 'synthetic employee row missing'
+grep -Fq '203.0.113.42' "$repo/playground/logs/auth.log" || fail 'third documentation-range address missing'
+[[ -f "$repo/playground/projects/atlas/src/tasks.txt" && -f "$repo/playground/backups/atlas-backup-note.txt" && -f "$repo/playground/projects/atlas/docs/release notes.txt" && -f "$repo/playground/projects/atlas/docs/release notes 1.1.txt" && -f "$repo/playground/projects/atlas/src/health-check.sh" && -f "$repo/playground/projects/atlas/backups/app.conf.bak" ]] || fail 'project fixtures missing'
 pass 'synthetic logs, datasets, project files, and backup note match expected fixtures'
+python3 "$repo/scripts/test_playground_data.py" >/dev/null
+pass 'fixture scale, relationships, aggregates, and edge cases pass data-quality checks'
 
 printf 'keep this unrelated file\n' > "$repo/playground/data/keep-user.txt"
 (cd -- "$TEST_ROOT" && bash "$repo/setup/reset-lab.sh" --yes >/dev/null)
@@ -48,6 +56,7 @@ cmp -s "$original_log" "$repo/playground/logs/app.log" || fail 'reset changed ap
 [[ -f "$repo/playground/data/keep-user.txt" ]] || fail 'reset removed unrelated user content'
 [[ ! -e "$repo/playground/data/employees.csv" && ! -e "$repo/playground/logs/auth.log" ]] || fail 'reset left managed fixtures behind'
 [[ ! -e "$repo/playground/projects/organization-lab" ]] || fail 'reset left the disposable organization workspace behind'
+[[ ! -e "$repo/playground/projects/atlas/config/staging.conf" && ! -e "$repo/playground/projects/atlas/docs/release notes.txt" ]] || fail 'reset left managed Atlas fixtures behind'
 pass 'reset removes only managed generated files and retains original/unrelated files'
 bash "$repo/setup/setup.sh" >/dev/null
 [[ -f "$repo/playground/data/employees.csv" ]] || fail 'setup after reset failed to restore data'
@@ -57,6 +66,13 @@ pass 'setup restores generated fixtures after reset'
 (cd -- "$TEST_ROOT" && bash "$repo/setup/setup.sh" >/dev/null)
 [[ -f "$repo/playground/projects/atlas/config/app.conf" ]] || fail 'setup failed from a different working directory'
 pass 'setup works when invoked outside the repository root'
+
+missing_log="$TEST_ROOT/missing-log-root"
+copy_minimal_repo "$missing_log"
+rm -- "$missing_log/playground/logs/app.log"
+bash "$missing_log/setup/setup.sh" >/dev/null
+[[ "$(wc -l < "$missing_log/playground/logs/app.log")" -eq 300 ]] || fail 'setup did not restore the deterministic app.log fixture when missing'
+pass 'setup restores the known 300-line app.log when the preserved fixture is missing'
 
 outside="$TEST_ROOT/outside"
 mkdir -p -- "$outside"
@@ -77,6 +93,15 @@ ln -s -- "$outside" "$child/playground/data"
 if bash "$child/setup/setup.sh" >/dev/null 2>&1; then fail 'setup accepted a symlinked managed subdirectory'; fi
 [[ "$(cat "$outside/sentinel.txt")" == 'outside sentinel' ]] || fail 'subdirectory symlink validation touched outside data'
 pass 'setup rejects symlinked managed subdirectories'
+
+atlas_link_root="$TEST_ROOT/atlas-link-root"
+copy_minimal_repo "$atlas_link_root"
+rm -rf -- "$atlas_link_root/playground/projects/atlas/docs"
+ln -s -- "$outside" "$atlas_link_root/playground/projects/atlas/docs"
+if bash "$atlas_link_root/setup/setup.sh" >/dev/null 2>&1; then fail 'setup accepted a symlinked new Atlas directory'; fi
+if bash "$atlas_link_root/setup/reset-lab.sh" --yes >/dev/null 2>&1; then fail 'reset accepted a symlinked new Atlas directory'; fi
+[[ "$(cat "$outside/sentinel.txt")" == 'outside sentinel' ]] || fail 'Atlas directory symlink handling touched outside data'
+pass 'setup/reset reject a symlinked added project directory'
 
 workspace_link_root="$TEST_ROOT/workspace-link-root"
 mkdir -p -- "$workspace_link_root/setup" "$workspace_link_root/playground/projects"
@@ -120,7 +145,7 @@ rm -f -- "$hardlink_repo/playground/data/employees.csv"
 ln -- "$outside/sentinel.txt" "$hardlink_repo/playground/data/employees.csv"
 bash "$hardlink_repo/setup/setup.sh" >/dev/null
 [[ "$(cat "$outside/sentinel.txt")" == 'outside sentinel' ]] || fail 'setup wrote through a hard-linked fixture'
-grep -Fq 'Synthetic User One' "$hardlink_repo/playground/data/employees.csv" || fail 'setup did not replace hard-linked fixture atomically'
+grep -Fq 'Avery Sample,Engineering' "$hardlink_repo/playground/data/employees.csv" || fail 'setup did not replace hard-linked fixture atomically'
 pass 'setup atomically replaces a hard-linked fixture without altering its other link'
 
 printf '\nAll playground tests passed.\n'

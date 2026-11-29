@@ -102,9 +102,18 @@ Do not expose the solution immediately in the learner's primary path.
 - Do not teach unsafe `find ... -exec rm` patterns without strong guardrails.
 - Explain quoting and whitespace handling for `xargs`.
 - Explain that `awk`, `grep`, and similar tools process text and are not automatically CSV-aware for all CSV edge cases.
+
+## 7. Playground fixture changes
+
+- Use synthetic data only, with fixed dates and repeatable values. Do not read production logs, personal information, credentials, or network sources into fixtures.
+- Give each fixture a concrete command/lesson/challenge use and update `docs/COMMAND_COVERAGE.md` and the `docs/PLAYGROUND.md` inventory.
+- Generate managed records through `setup/generate_fixtures.py`; keep writes inside the canonical playground, use atomic replacement, and add new paths to the explicit reset list.
+- Preserve the existing `app.log` setup/reset behavior and the marker-protected disposable `organization-lab/` workspace.
+- Update expected counts, totals, IDs, links, and outputs where referenced; run the data-quality and lifecycle tests plus affected stage example suites on Linux.
+- Keep CSV examples intentionally simple and state when delimiter-based tools are not full CSV parsers.
 - Do not include real passwords, tokens, IPs belonging to private users, or personal logs in fixtures.
 
-## 7. Cross-command scenarios
+## 8. Cross-command scenarios
 
 Build cumulative scenarios, such as:
 - organize a project tree (`pwd`, `ls`, `mkdir`, `cp`, `mv`);
@@ -113,10 +122,10 @@ Build cumulative scenarios, such as:
 - analyze synthetic employee records (`cut`, `sort`, `uniq`, `awk`, `join`);
 - inspect storage usage (`du`, `df`, `time`).
 
-## 8. Source and originality
+## 9. Source and originality
 
 The supplied LabEx syllabus is a scope reference. Write original explanations, examples, datasets, and challenge instructions. Attribute the course as inspiration/reference where appropriate. Do not copy proprietary course text or solutions.
 
-## 9. Structured final assessment
+## 10. Structured final assessment
 
 The final assessment lives in `content/assessments/final-assessment.json` and is validated by `apps/web/lib/assessment.ts`. Keep task IDs stable, use only the five mapped stages and repository synthetic fixtures, and ensure the task points sum to 100. Knowledge tasks compare typed answers locally and must not claim that a command was executed. Practical tasks use learner-confirmed rubric items and must be labeled self-assessed. Keep hints and example solutions hidden in the app until the learner submits or confirms the relevant task. Do not add an assessment item to the source-course activity count.

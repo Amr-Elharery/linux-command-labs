@@ -4,6 +4,8 @@ The source course description reports **31 guided labs and 10 challenges (41 act
 
 The five stage cheat sheets are quick-reference views of the 31 already mapped commands. They do not add or claim to represent source-course activities.
 
+Playground V2 records and command-to-fixture relationships are documented in the [Playground V2 coverage matrix](COMMAND_COVERAGE.md). Fixture improvements add practice data only; they do not change the course activity mapping or claim any missing source-course activity.
+
 ## Stage and command coverage
 
 | Stage | Supplied commands/topics | Named supplied activity headline(s) |

@@ -30,7 +30,7 @@ less playground/projects/atlas/config/app.conf
 more -f playground/logs/auth.log
 ```
 
-The `-F -X` forms are bounded for short fixtures and automated tests. For an interactive live log, `less +F FILE` follows updates; Ctrl+C stops follow mode and `q` quits.
+The `-F -X` forms are included for automated non-terminal checks; the 300-line and 180-line logs remain open for interactive paging. For an interactive live log, `less +F FILE` follows updates; Ctrl+C stops follow mode and `q` quits.
 
 ## Recall
 

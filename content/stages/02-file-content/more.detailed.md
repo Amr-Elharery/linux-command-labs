@@ -60,7 +60,7 @@ more -d playground/logs/app.log
 
 ## Practical scenario
 
-Use `more` when a synthetic log is longer than one screen and you mainly want to page forward. For the current five-record `app.log`, `head` or `tail` is faster when you already know which end you need.
+Use `more` when a synthetic log is longer than one screen and you mainly want to page forward. The 300-record `app.log` spans several screens; `head` or `tail` is faster when you already know which end you need.
 
 ## Common mistakes
 

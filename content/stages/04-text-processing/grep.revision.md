@@ -26,16 +26,16 @@ related: [wc, awk, find]
 grep -n 'ERROR' playground/logs/app.log
 ```
 
-2025-03-08T09:15:15Z ERROR request timed out
+5:2025-03-08T08:32:00Z ERROR service=search component=scheduler request=req-00005 request timed out
 
 ```bash
 grep -i -E 'warn|error' playground/logs/app.log
 ```
 
 ```text
-2025-03-08T09:14:00Z WARN cache refresh delayed
-2025-03-08T09:15:15Z ERROR request timed out
-2025-03-08T09:16:30Z WARN retry limit approaching
+2025-03-08T08:24:00Z WARN service=worker component=database request=req-00004 slow response observed
+2025-03-08T08:32:00Z ERROR service=search component=scheduler request=req-00005 request timed out
+2025-03-08T09:04:00Z WARN service=worker component=database request=req-00009 cache refresh delayed
 ```
 
 ```bash
@@ -48,7 +48,7 @@ Finds synthetic failed-login records in auth.log.
 grep -c 'ERROR' playground/logs/app.log
 ```
 
-Prints `1`.
+Prints `30` for this fixture.
 
 ## Quick recall
 

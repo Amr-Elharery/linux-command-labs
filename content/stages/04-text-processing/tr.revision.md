@@ -35,7 +35,7 @@ printf '%s\n' 'a,,b,,,c' | tr -s ','
 a,b,c
 
 ```bash
-printf '%s\n' 'T5001,A100,notebook,3,12.75,complete' | tr ',' '\t'
+printf '%s\n' 'T5001,E1001,notebook,2,2.36,complete,2025-03-08,' | tr ',' '\t'
 ```
 
 Same characters with tabs replacing commas.

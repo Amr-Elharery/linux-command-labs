@@ -82,7 +82,7 @@ To monitor a local application while it runs, use `tail -f` on a synthetic log i
 
 ## Common mistakes
 
-- `tail file` prints up to ten final lines, which is the whole file for these short fixtures.
+- `tail file` prints up to ten final lines. That is only the whole file when the input contains ten or fewer lines.
 - `-f` is intended for an active process; on a static fixture it waits until interrupted.
 - `-f` and `-F` differ after rename/replacement. `-f` follows the old descriptor; GNU `-F` reopens by name and retries.
 - `timeout` is a test bound, not a replacement for Ctrl+C during ordinary interactive monitoring.

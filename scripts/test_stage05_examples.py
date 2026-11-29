@@ -70,27 +70,58 @@ def check(cwd: Path, command: str, expected: str, *, contains: bool = False) -> 
         )
 
 
+def check_count_pairs(
+    cwd: Path, command: str, expected: list[tuple[int, str]]
+) -> None:
+    result = run_shell(cwd, command)
+    actual: list[tuple[int, str]] = []
+    for line in result.stdout.splitlines():
+        match = re.fullmatch(r"\s*(\d+)\s+(\S.*)", line)
+        if not match:
+            raise RuntimeError(f"invalid count/department output for {command!r}: {line!r}")
+        actual.append((int(match.group(1)), match.group(2).strip()))
+    if result.returncode or actual != expected:
+        raise RuntimeError(
+            f"assertion failed for {command!r} (status {result.returncode})\n"
+            f"expected count/department pairs {expected!r}; got {actual!r}\n{result.stderr}"
+        )
+
+
 def verify_deterministic_fixtures() -> None:
     temp = make_sandbox()
     try:
         root = Path(temp.name)
-        check(root, "grep -c 'WARN' playground/logs/app.log", "2")
-        check(root, "grep -ic 'failed' playground/logs/auth.log", "2")
-        check(root, "wc -l < playground/logs/app.log", "5")
-        check(root, "tail -n +2 playground/data/employees.csv | wc -l", "5")
-        check(root, "tail -n +2 playground/data/employees.csv | cut -d, -f3 | sort | uniq -c",
-              "2 Engineering\n      1 Finance\n      2 Support")
+        check(root, "grep -c 'WARN' playground/logs/app.log", "60")
+        check(root, "grep -c 'ERROR' playground/logs/app.log", "30")
+        check(root, "grep -ic 'failed' playground/logs/auth.log", "36")
+        check(root, "wc -l < playground/logs/app.log", "300")
+        check(root, "wc -l < playground/logs/auth.log", "180")
+        check(root, "tail -n +2 playground/data/employees.csv | wc -l", "60")
+        check_count_pairs(
+            root,
+            "tail -n +2 playground/data/employees.csv | cut -d, -f3 | sort | uniq -c",
+            [
+                (8, "Engineering"),
+                (8, "Finance"),
+                (7, "Marketing"),
+                (8, "Operations"),
+                (7, "Quality"),
+                (7, "Research"),
+                (7, "Security"),
+                (8, "Support"),
+            ],
+        )
         check(root, "printf '%s\\n' 100 20 3 | sort -n", "3\n20\n100")
         check(root, "printf '%s\\n' error warning error | uniq -c",
               "1 error\n      1 warning\n      1 error")
         check(root, "awk -F, 'NR > 1 && $6 == \"complete\" { total += $5; n++ } END { printf \"%.2f %d\\n\", total, n }' playground/data/transactions.csv",
-              "54.75 3")
-        check(root, "awk -F, 'NR > 1 && $5 == \"active\" { n++ } END { print n }' playground/data/employees.csv", "4")
+              "4908.21 60")
+        check(root, "awk -F, 'NR > 1 && $5 == \"active\" { n++ } END { print n }' playground/data/employees.csv", "52")
         join = run_shell(root, "join -t, -1 3 -2 2 <(tail -n +2 playground/data/employees.csv | sort -t, -k3,3) <(tail -n +2 playground/data/departments.csv | sort -t, -k2,2)")
-        if join.returncode or len(join.stdout.splitlines()) != 5 or "Engineering" not in join.stdout:
+        if join.returncode or len(join.stdout.splitlines()) != 60 or "Engineering" not in join.stdout:
             raise RuntimeError(f"sorted join assertion failed: {join.stdout!r} {join.stderr!r}")
         unsorted = run_shell(root, "join -t, -1 3 -2 2 <(tail -n +2 playground/data/employees.csv) <(tail -n +2 playground/data/departments.csv)")
-        if len(unsorted.stdout.splitlines()) >= 5:
+        if len(unsorted.stdout.splitlines()) >= 60:
             raise RuntimeError("unsorted join assumption check did not expose missing matches")
         # Demonstrate xargs -0 safely with spaces, shell punctuation, and a
         # command-substitution-looking filename, all created inside the sandbox.

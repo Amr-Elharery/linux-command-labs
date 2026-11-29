@@ -46,8 +46,8 @@ head -n 2 playground/logs/app.log
 Expected output:
 
 ```text
-2025-03-08T09:12:00Z INFO service started
-2025-03-08T09:13:10Z DEBUG cache lookup complete
+2025-03-08T08:00:00Z INFO service=gateway component=http request=req-00001 request completed
+2025-03-08T08:08:00Z DEBUG service=catalog component=cache request=req-00002 retry budget checked
 ```
 
 Inspect the first authentication record:
