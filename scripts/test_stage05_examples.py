@@ -70,6 +70,23 @@ def check(cwd: Path, command: str, expected: str, *, contains: bool = False) -> 
         )
 
 
+def check_count_pairs(
+    cwd: Path, command: str, expected: list[tuple[int, str]]
+) -> None:
+    result = run_shell(cwd, command)
+    actual: list[tuple[int, str]] = []
+    for line in result.stdout.splitlines():
+        match = re.fullmatch(r"\s*(\d+)\s+(\S.*)", line)
+        if not match:
+            raise RuntimeError(f"invalid count/department output for {command!r}: {line!r}")
+        actual.append((int(match.group(1)), match.group(2).strip()))
+    if result.returncode or actual != expected:
+        raise RuntimeError(
+            f"assertion failed for {command!r} (status {result.returncode})\n"
+            f"expected count/department pairs {expected!r}; got {actual!r}\n{result.stderr}"
+        )
+
+
 def verify_deterministic_fixtures() -> None:
     temp = make_sandbox()
     try:
@@ -80,8 +97,20 @@ def verify_deterministic_fixtures() -> None:
         check(root, "wc -l < playground/logs/app.log", "300")
         check(root, "wc -l < playground/logs/auth.log", "180")
         check(root, "tail -n +2 playground/data/employees.csv | wc -l", "60")
-        check(root, "tail -n +2 playground/data/employees.csv | cut -d, -f3 | sort | uniq -c",
-              "      8 Engineering\n      8 Finance\n      7 Marketing\n      8 Operations\n      7 Quality\n      7 Research\n      7 Security\n      8 Support")
+        check_count_pairs(
+            root,
+            "tail -n +2 playground/data/employees.csv | cut -d, -f3 | sort | uniq -c",
+            [
+                (8, "Engineering"),
+                (8, "Finance"),
+                (7, "Marketing"),
+                (8, "Operations"),
+                (7, "Quality"),
+                (7, "Research"),
+                (7, "Security"),
+                (8, "Support"),
+            ],
+        )
         check(root, "printf '%s\\n' 100 20 3 | sort -n", "3\n20\n100")
         check(root, "printf '%s\\n' error warning error | uniq -c",
               "1 error\n      1 warning\n      1 error")
